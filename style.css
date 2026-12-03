@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #101b35;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 15px;
+}
+
+.game {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+header {
+  padding: 20px 10px;
+}
+
+header h1 {
+  color: #75f58b;
+  font-size: clamp(25px, 6vw, 38px);
+  text-shadow: 0 3px 12px #28a85b;
+}
+
+header p {
+  color: #c5d7ed;
+  margin-top: 10px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #20365c;
+  padding: 15px 8px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+.stats span {
+  white-space: nowrap;
+}
+
+#arena {
+  position: relative;
+  height: 390px;
+  max-height: 55vh;
+  min-height: 280px;
+  overflow: hidden;
+  border: 4px solid #5cdb91;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, #315c65 0 3%, transparent 4%),
+    radial-gradient(circle at 80% 70%, #315c65 0 5%, transparent 6%),
+    linear-gradient(180deg, #183f50, #163d36 65%, #245b3a);
+  box-shadow: 0 0 25px #37db8970;
+}
+
+#arena::before {
+  content: "🌳        🌴       🌲";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  font-size: 27px;
+  opacity: .7;
+  pointer-events: none;
+}
+
+#arena::after {
+  content: "🌿      🌼       🌱       🌿";
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+#player {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 45px;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px #69eaff);
+}
+
+.enemy {
+  position: absolute;
+  font-size: 34px;
+  z-index: 3;
+  text-align: center;
+  transition: opacity .2s;
+}
+
+.enemy .word {
+  display: block;
+  background: #fff;
+  color: #17233b;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 10px;
+  margin-top: 4px;
+  box-shadow: 0 3px 8px #0006;
+}
+
+.enemy.target .word {
+  background: #ffe66d;
+  outline: 3px solid #ffad33;
+}
+
+.enemy.defeated {
+  opacity: 0;
+  transform: scale(1.7);
+}
+
+.typing {
+  margin-top: 20px;
+  background: #20365c;
+  border-radius: 18px;
+  padding: 20px 15px;
+}
+
+.typing p {
+  margin-bottom: 13px;
+  font-weight: bold;
+  color: #ffe66d;
+}
+
+#typingInput {
+  width: 100%;
+  max-width: 400px;
+  padding: 15px;
+  border: 3px solid #5cdb91;
+  border-radius: 12px;
+  background: #101b35;
+  color: white;
+  font-size: 22px;
+  text-align: center;
+  outline: none;
+}
+
+#typingInput:focus {
+  border-color: #ffe66d;
+}
+
+#startButton {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  margin: 15px auto 0;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #55e88a, #20b96d);
+  color: #103321;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #147a48;
+}
+
+#startButton:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #147a48;
+}
+
+#message {
+  margin: 18px 0;
+  color: #ffe66d;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 9px;
+  }
+
+  #arena {
+    height: 350px;
+  }
+
+  .stats {
+    font-size: 13px;
+  }
+}
+.boss {
+  position: absolute;
+  z-index: 6;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(85%, 300px);
+  padding: 12px;
+  border: 3px solid #ffcb55;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #7b286e, #321d5c);
+  box-shadow: 0 0 25px #ffcf4c;
+  text-align: center;
+  animation: bossFloat 3s infinite alternate;
+}
+
+.boss-title {
+  color: #ffe66d;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.boss-face {
+  font-size: 65px;
+  margin: 5px;
+}
+
+.boss-health {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.boss .word {
+  background: #ffe66d;
+  color: #281b43;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.boss.target {
+  outline: 4px solid #fff;
+}
+
+@keyframes bossFloat {
+  from {
+    margin-top: 0;
+  }
+  to {
+    margin-top: 12px;
+  }
+}
